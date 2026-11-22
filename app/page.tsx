@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -722,7 +721,7 @@ export default function HomePage() {
             rgba(16, 185, 129, 0.2),
             rgba(15, 23, 42, 0.85)
           );
-          box-shadow: 0 0 45px rgba(16, 185, 129, 0.14);
+          boxShadow: 0 0 45px rgba(16, 185, 129, 0.14);
           font-size: 31px;
           font-weight: 800;
           letter-spacing: -0.06em;
@@ -2284,17 +2283,6 @@ export default function HomePage() {
             </div>
 
             <p>{activeExperience.description}</p>
-
-            {activeExperience.url && (
-              <a
-                className="education-link"
-                href={activeExperience.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram GoFix <ExternalLink size={13} />
-              </a>
-            )}
           </section>
         </div>
       )}
