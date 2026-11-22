@@ -396,17 +396,23 @@ export default function HomePage() {
     useState<(typeof experiences)[number] | null>(null);
 
   const [showPortfolioIntro, setShowPortfolioIntro] = useState(true);
+  const [isIntroExiting, setIsIntroExiting] = useState(false);
 
-  // ======================================================
-  // INTRO ANIMATION
-  // ======================================================
-
+  // Initial loading screen: tampil saat pertama membuka halaman atau refresh.
+  // Tidak dipicu ulang ketika pengguna berpindah section.
   useEffect(() => {
-    const introTimer = window.setTimeout(() => {
-      setShowPortfolioIntro(false);
-    }, 1600);
+    const exitTimer = window.setTimeout(() => {
+      setIsIntroExiting(true);
+    }, 1150);
 
-    return () => window.clearTimeout(introTimer);
+    const removeTimer = window.setTimeout(() => {
+      setShowPortfolioIntro(false);
+    }, 1650);
+
+    return () => {
+      window.clearTimeout(exitTimer);
+      window.clearTimeout(removeTimer);
+    };
   }, []);
 
   // ======================================================
@@ -522,96 +528,166 @@ export default function HomePage() {
 
       {showPortfolioIntro && (
         <div
-          className="portfolio-intro-overlay"
+          className={`portfolio-intro-overlay ${
+            isIntroExiting ? "is-exiting" : ""
+          }`}
           role="status"
           aria-live="polite"
+          aria-label="Loading portfolio"
         >
-          <span className="intro-accent" aria-hidden="true" />
-          <h1 className="portfolio-intro-title">
-            Welcome To My <span>Portfolio</span>
-          </h1>
+          <div className="portfolio-loader-content">
+            <div className="portfolio-loader-logo" aria-hidden="true">
+              K
+            </div>
 
-          <p className="portfolio-intro-byline">By Khaerul Anam</p>
+            <h1 className="portfolio-loader-name">KHAERUL ANAM</h1>
+            <p className="portfolio-loader-caption">
+              PORTFOLIO · INFORMATICS STUDENT
+            </p>
 
-          <div className="portfolio-intro-spinner" aria-hidden="true" />
+            <div className="portfolio-loader-track" aria-hidden="true">
+              <span className="portfolio-loader-progress" />
+            </div>
+
+            <p className="portfolio-loader-status">
+              INITIALIZING EXPERIENCE...
+            </p>
+          </div>
         </div>
       )}
 
       {/* COMPONENT STYLES */}
 
       <style jsx>{`
-        /* INTRO */
+        /* INITIAL LOADING SCREEN */
 
         .portfolio-intro-overlay {
           position: fixed;
           inset: 0;
           z-index: 10000;
           display: flex;
-          flex-direction: column;
           align-items: center;
           justify-content: center;
-          gap: 13px;
           padding: 24px;
+          overflow: hidden;
           background:
             radial-gradient(
-              circle at 50% 42%,
-              rgba(30, 91, 160, 0.24),
+              circle at 50% 43%,
+              rgba(16, 185, 129, 0.14),
               transparent 34%
             ),
             #050b17;
           color: #edf5ff;
           text-align: center;
-          animation: portfolioIntroFade 0.35s ease both;
+          opacity: 1;
+          visibility: visible;
+          transition:
+            opacity 0.5s ease,
+            visibility 0.5s ease;
         }
 
-        .portfolio-intro-title {
-          margin: 0;
-          font-size: clamp(25px, 5vw, 42px);
+        .portfolio-intro-overlay.is-exiting {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+
+        .portfolio-loader-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: min(340px, 100%);
+          animation: loaderContentIn 0.65s ease both;
+        }
+
+        .portfolio-loader-logo {
+          display: grid;
+          place-items: center;
+          width: 68px;
+          height: 68px;
+          margin-bottom: 22px;
+          border: 1px solid rgba(110, 231, 183, 0.35);
+          border-radius: 21px;
+          color: #a7f3d0;
+          background: linear-gradient(
+            145deg,
+            rgba(16, 185, 129, 0.2),
+            rgba(15, 23, 42, 0.85)
+          );
+          box-shadow: 0 0 45px rgba(16, 185, 129, 0.14);
+          font-size: 31px;
           font-weight: 800;
-          letter-spacing: -0.04em;
+          letter-spacing: -0.06em;
         }
 
-        .portfolio-intro-title span {
-          color: #83bcff;
-        }
-
-        .portfolio-intro-byline {
+        .portfolio-loader-name {
           margin: 0;
-          color: #9aacc4;
-          font-size: 13px;
+          color: #f1f5f9;
+          font-size: clamp(19px, 4vw, 25px);
+          font-weight: 800;
+          letter-spacing: 0.16em;
+        }
+
+        .portfolio-loader-caption {
+          margin: 9px 0 25px;
+          color: #8fa2b9;
+          font-size: 10px;
+          font-weight: 700;
           letter-spacing: 0.2em;
-          text-transform: uppercase;
         }
 
-        .portfolio-intro-spinner {
-          width: 27px;
-          height: 27px;
-          margin-top: 14px;
-          border: 2px solid rgba(148, 184, 224, 0.22);
-          border-top-color: #82bdff;
-          border-radius: 50%;
-          animation: portfolioSpin 0.75s linear infinite;
+        .portfolio-loader-track {
+          width: min(230px, 75%);
+          height: 3px;
+          overflow: hidden;
+          border-radius: 999px;
+          background: rgba(148, 163, 184, 0.18);
         }
 
-        @keyframes portfolioSpin {
-          to {
-            transform: rotate(360deg);
-          }
+        .portfolio-loader-progress {
+          display: block;
+          width: 0;
+          height: 100%;
+          border-radius: inherit;
+          background: linear-gradient(90deg, #10b981, #a7f3d0);
+          box-shadow: 0 0 14px rgba(52, 211, 153, 0.65);
+          animation: loaderProgress 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
 
-        @keyframes portfolioIntroFade {
+        .portfolio-loader-status {
+          margin: 13px 0 0;
+          color: #6ee7b7;
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.12em;
+        }
+
+        @keyframes loaderProgress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+
+        @keyframes loaderContentIn {
           from {
             opacity: 0;
+            transform: translateY(12px) scale(0.98);
           }
           to {
             opacity: 1;
+            transform: translateY(0) scale(1);
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .portfolio-intro-spinner,
+          .portfolio-loader-content,
+          .portfolio-loader-progress,
           .portfolio-intro-overlay {
             animation: none;
+            transition: none;
+          }
+
+          .portfolio-loader-progress {
+            width: 100%;
           }
         }
 
@@ -1091,64 +1167,40 @@ export default function HomePage() {
 
         @media (max-width: 620px) {
           .floating-navbar {
-            display: none;
-          }
-
-          .mobile-bottom-nav {
-            position: fixed;
-            right: 12px;
-            bottom: max(12px, env(safe-area-inset-bottom));
-            left: 12px;
-            z-index: 999;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            align-items: center;
-            gap: 2px;
-            padding: 8px 5px;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 22px;
-            background: rgba(5, 11, 23, 0.88);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            box-shadow:
-              0 10px 40px rgba(0, 0, 0, 0.4),
-              inset 0 1px 0 rgba(255, 255, 255, 0.06);
-          }
-
-          .mobile-nav-item {
             display: flex;
-            flex-direction: column;
+            top: max(10px, env(safe-area-inset-top));
+            left: 50%;
+            right: auto;
+            width: max-content;
+            max-width: calc(100vw - 12px);
+            padding: 5px 6px;
+            gap: 0;
+            transform: translateX(-50%);
+          }
+
+          .floating-nav {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            white-space: nowrap;
+          }
+
+          .floating-nav-link {
+            display: inline-flex;
+            flex-direction: row;
             align-items: center;
             justify-content: center;
             gap: 4px;
-            min-width: 0;
-            padding: 7px 2px;
-            border-radius: 15px;
-            color: #8fa1ba;
-            text-decoration: none;
-            transition:
-              color 0.2s ease,
-              background 0.2s ease,
-              transform 0.2s ease;
+            padding: 9px 8px;
+            font-size: 11px;
           }
 
-          .mobile-nav-item.active {
-            color: #a8d2ff;
-            background: rgba(59, 130, 246, 0.17);
-          }
-
-          .mobile-nav-icon {
-            display: grid;
-            place-items: center;
-          }
-
-          .mobile-nav-label {
-            overflow: hidden;
-            max-width: 100%;
-            font-size: 9px;
-            font-weight: 700;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+          .floating-nav-link svg {
+            width: 14px;
+            height: 14px;
+            flex: 0 0 auto;
           }
 
           .about-three-cards {
@@ -1181,9 +1233,6 @@ export default function HomePage() {
             padding: 65px 12px 25px;
           }
 
-          main {
-            padding-bottom: 85px;
-          }
         }
 
         /* PREMIUM POLISH: restrained glow, depth and accessible motion */
@@ -1207,8 +1256,7 @@ export default function HomePage() {
           to { width: 54px; opacity: 1; }
         }
 
-        .floating-navbar,
-        .mobile-bottom-nav {
+        .floating-navbar {
           border-color: rgba(148, 163, 184, 0.22);
           background: rgba(7, 13, 25, 0.78);
           box-shadow:
@@ -1222,8 +1270,7 @@ export default function HomePage() {
           box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.2);
         }
 
-        .floating-nav-link.active svg,
-        .mobile-nav-item.active {
+        .floating-nav-link.active svg {
           color: #6ee7b7;
         }
 
@@ -1306,6 +1353,24 @@ export default function HomePage() {
           }
         }
 
+        @media (max-width: 360px) {
+          .floating-navbar {
+            max-width: calc(100vw - 8px);
+            padding: 4px;
+          }
+
+          .floating-nav-link {
+            gap: 3px;
+            padding: 8px 6px;
+            font-size: 10px;
+          }
+
+          .floating-nav-link svg {
+            width: 13px;
+            height: 13px;
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
           html {
             scroll-behavior: auto;
@@ -1365,31 +1430,7 @@ export default function HomePage() {
         </nav>
       </header>
 
-      {/* ==================================================
-          FLOATING BOTTOM NAVBAR - MOBILE
-      ================================================== */}
-
-      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
-        {navigationItems.map(({ id, label, Icon }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            onClick={(event) => handleNavigation(id, event)}
-            className={`mobile-nav-item ${
-              activeSection === id ? "active" : ""
-            }`}
-            aria-current={
-              activeSection === id ? "page" : undefined
-            }
-          >
-            <span className="mobile-nav-icon">
-              <Icon size={19} strokeWidth={2} />
-            </span>
-
-            <span className="mobile-nav-label">{label}</span>
-          </a>
-        ))}
-      </nav>
+      {/* Satu navbar horizontal digunakan pada desktop dan mobile. */}
 
       {/* ==================================================
           HERO
