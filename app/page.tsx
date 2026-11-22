@@ -112,32 +112,31 @@ const experiences = [
     period: "3 Bulan",
     type: "Sales & Marketing",
     description:
-      "Berpengalaman mengenalkan layanan internet kepada calon pelanggan, menjelaskan informasi produk, membangun komunikasi, serta membantu proses pemasaran dan pencapaian target.",
+      "Mengenalkan layanan internet kepada calon pelanggan, menjelaskan informasi produk, membangun komunikasi, serta mendukung kegiatan pemasaran dan pencapaian target.",
   },
   {
-    company: "PUSTIKOM",
-    role: "Rancang Bangun Sistem E-Surat Fakultas FITK",
-    period: "3 Bulan",
-    type: "Internship / Project",
+    company: "Dental Clinic Management System",
+    role: "Full-Stack Developer",
+    period: "Academic Project",
+    type: "Software Development",
     description:
-      "Melaksanakan kegiatan magang dengan merancang dan membangun sistem E-Surat untuk Fakultas Ilmu Tarbiyah dan Keguruan (FITK). Kegiatan mencakup memahami kebutuhan, merancang alur sistem, serta mengembangkan solusi digital untuk mendukung pengelolaan surat.",
+      "Mengembangkan aplikasi manajemen klinik gigi dengan React dan Firebase, mencakup pengelolaan data pasien, rekam medis, tindakan dokter, status layanan, serta pencetakan kuitansi.",
   },
   {
-    company: "GoFix",
-    role: "Layanan Service HP & Laptop",
-    period: "2026 — Sekarang",
-    type: "Technology Service",
+    company: "Cloud Computing & CI/CD",
+    role: "Cloud & DevOps Project",
+    period: "Academic Project",
+    type: "Cloud & DevOps",
     description:
-      "Terlibat dalam aktivitas di GoFix, layanan perbaikan perangkat HP dan laptop. Pengalaman ini memperluas pemahaman tentang kebutuhan pelanggan, layanan teknologi, dan operasional usaha servis perangkat.",
-    url: "https://www.instagram.com/gofix.cirebon/",
+      "Membangun dan mengelola deployment aplikasi web menggunakan Linux server, Docker, database, reverse proxy, serta pipeline CI/CD berbasis GitHub Actions.",
   },
   {
-    company: "Freelance Wedding Organizer",
-    role: "Event Support",
-    period: "2026 — Sekarang",
-    type: "Freelance",
+    company: "PUSTIKOM FITK",
+    role: "Web Developer Intern",
+    period: "03 Sept-30 Nov 2026",
+    type: "Internship",
     description:
-      "Mendukung pelaksanaan acara pernikahan melalui koordinasi persiapan, komunikasi dengan tim, pengaturan kebutuhan acara, serta membantu memastikan rangkaian kegiatan berjalan tertib.",
+      "Mengembangkan Sistem Informasi E-Surat Fakultas Ilmu Tarbiyah dan Keguruan (FITK), mulai dari analisis kebutuhan, perancangan alur sistem, implementasi fitur, hingga pengujian aplikasi berbasis web.",
   },
 ];
 
@@ -524,37 +523,146 @@ export default function HomePage() {
 
   return (
     <main>
-      {/* INTRO SCREEN */}
-
+      {/* INITIAL LOADER: inline critical styles prevent page flash before CSS hydration. */}
       {showPortfolioIntro && (
         <div
-          className={`portfolio-intro-overlay ${
-            isIntroExiting ? "is-exiting" : ""
-          }`}
           role="status"
           aria-live="polite"
           aria-label="Loading portfolio"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 2147483647,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "100vw",
+            height: "100dvh",
+            minHeight: "100vh",
+            padding: 24,
+            boxSizing: "border-box",
+            overflow: "hidden",
+            background:
+              "radial-gradient(circle at 50% 43%, rgba(16,185,129,.14), transparent 34%), #050b17",
+            color: "#edf5ff",
+            textAlign: "center",
+            opacity: isIntroExiting ? 0 : 1,
+            visibility: "visible",
+            transition: "opacity .5s ease, visibility .5s ease",
+            pointerEvents: isIntroExiting ? "none" : "auto",
+          }}
         >
-          <div className="portfolio-loader-content">
-            <div className="portfolio-loader-logo" aria-hidden="true">
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              width: "min(340px, 100%)",
+              animation: "loaderContentIn .65s ease both",
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                display: "grid",
+                placeItems: "center",
+                width: 68,
+                height: 68,
+                marginBottom: 22,
+                border: "1px solid rgba(110,231,183,.35)",
+                borderRadius: 21,
+                color: "#a7f3d0",
+                background:
+                  "linear-gradient(145deg, rgba(16,185,129,.2), rgba(15,23,42,.85))",
+                boxShadow: "0 0 45px rgba(16,185,129,.14)",
+                fontSize: 31,
+                fontWeight: 800,
+                letterSpacing: "-.06em",
+              }}
+            >
               K
             </div>
 
-            <h1 className="portfolio-loader-name">KHAERUL ANAM</h1>
-            <p className="portfolio-loader-caption">
+            <h1
+              style={{
+                margin: 0,
+                color: "#f1f5f9",
+                fontSize: "clamp(19px, 4vw, 25px)",
+                fontWeight: 800,
+                letterSpacing: ".16em",
+              }}
+            >
+              KHAERUL ANAM
+            </h1>
+
+            <p
+              style={{
+                margin: "9px 0 25px",
+                color: "#8fa2b9",
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: ".2em",
+              }}
+            >
               PORTFOLIO · INFORMATICS STUDENT
             </p>
 
-            <div className="portfolio-loader-track" aria-hidden="true">
-              <span className="portfolio-loader-progress" />
+            <div
+              aria-hidden="true"
+              style={{
+                width: "min(230px, 75%)",
+                height: 3,
+                overflow: "hidden",
+                borderRadius: 999,
+                background: "rgba(148,163,184,.18)",
+              }}
+            >
+              <span
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: 999,
+                  transformOrigin: "left",
+                  background: "linear-gradient(90deg, #10b981, #a7f3d0)",
+                  boxShadow: "0 0 14px rgba(52,211,153,.65)",
+                  animation: "loaderProgress 1.35s cubic-bezier(.4,0,.2,1) both",
+                }}
+              />
             </div>
 
-            <p className="portfolio-loader-status">
+            <p
+              style={{
+                margin: "13px 0 0",
+                color: "#6ee7b7",
+                fontSize: 10,
+                fontWeight: 600,
+                letterSpacing: ".12em",
+              }}
+            >
               INITIALIZING EXPERIENCE...
             </p>
           </div>
         </div>
       )}
+
+      <style jsx global>{`
+        @keyframes loaderProgress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+
+        @keyframes loaderContentIn {
+          from {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+      `}</style>
 
       {/* COMPONENT STYLES */}
 
@@ -1387,6 +1495,13 @@ export default function HomePage() {
         }
       `}</style>
 
+      {/* Keep the site hidden until the initial loader has completed. */}
+      <div
+        aria-hidden={showPortfolioIntro}
+        style={{
+          visibility: showPortfolioIntro ? "hidden" : "visible",
+        }}
+      >
       {/* SPACE BACKGROUND */}
 
       <div className="space-bg" aria-hidden="true">
@@ -2216,6 +2331,7 @@ export default function HomePage() {
           </div>
         </div>
       )}
+      </div>
     </main>
   );
 }
