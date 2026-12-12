@@ -1658,8 +1658,6 @@ export default function HomePage() {
             <h3>Mahasiswa S1 Informatika</h3>
 
             <p>
-              Mahasiswa S1 Informatika
-
               Mahasiswa Program Studi S1 Informatika dengan fokus keahlian pada Full-Stack Web Development, Artificial Intelligence, dan Computer Vision. Terbiasa membangun sistem informasi berbasis web yang terstruktur menggunakan Laravel, PHP, Next.js, dan MySQL, serta mengembangkan model kecerdasan buatan (Deep Learning, NLP, Computer Vision, dan OCR) berbasis Python.
               Memiliki pengalaman di lingkungan kerja maupun pengembangan mandiri dalam merancang arsitektur aplikasi, mengelola basis data, hingga menerapkan otomatisasi berbasis data. Berkomitmen menciptakan solusi perangkat lunak yang efisien, mudah digunakan, dan berdampak nyata.
             </p>
