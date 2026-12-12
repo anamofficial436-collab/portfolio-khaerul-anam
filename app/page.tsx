@@ -75,22 +75,6 @@ const AUDIO_SRC = "/audio/background-music.mp3";
 
 const education = [
   {
-    level: "SMP",
-    school: "SMP Al Shigor Pangenan",
-    major: "Sekolah Menengah Pertama",
-    period: "2016 — 2019",
-    logo: "/images/alshighor.jpg",
-    url: "https://shighor.com/",
-  },
-  {
-    level: "SMK",
-    school: "SMK 2 Al Hikmah 1 Benda",
-    major: "Teknik Komputer dan Jaringan",
-    period: "2020 — 2023",
-    logo: "/images/alhikmah.png",
-    url: "https://alhikmah1.online/",
-  },
-  {
     level: "KULIAH",
     school: "UIN Siber Syekh Nurjati Cirebon",
     major: "S1 Informatika",
@@ -130,9 +114,9 @@ const experiences = [
       "Membangun dan mengelola deployment aplikasi web menggunakan Linux server, Docker, database, reverse proxy, serta pipeline CI/CD berbasis GitHub Actions.",
   },
   {
-    company: "PUSTIKOM FITK",
+    company: "UPT TIK UINSSC",
     role: "Web Developer Intern",
-    period: "03 Sept-30 Nov 2026",
+    period: "03 Sept-03 Des 2026",
     type: "Internship",
     description:
       "Mengembangkan Sistem Informasi E-Surat Fakultas Ilmu Tarbiyah dan Keguruan (FITK), mulai dari analisis kebutuhan, perancangan alur sistem, implementasi fitur, hingga pengujian aplikasi berbasis web.",
@@ -1562,9 +1546,8 @@ export default function HomePage() {
           </h1>
 
           <p className="hero-lead">
-            Mahasiswa Informatika dan developer yang tertarik pada AI,
-            software development, serta teknologi untuk membangun solusi
-            digital.
+             Mahasiswa Informatika & Web Developer 
+             yang berfokus membangun aplikasi web modern dan solusi berbasis AI.
           </p>
 
           <div className="hero-actions">
@@ -1675,9 +1658,10 @@ export default function HomePage() {
             <h3>Mahasiswa S1 Informatika</h3>
 
             <p>
-              Mahasiswa Informatika di UIN Siber Syekh Nurjati Cirebon
-              yang tertarik pada AI &amp; Data Science, Computer Vision,
-              Deep Learning, serta pengembangan aplikasi web.
+              Mahasiswa S1 Informatika
+
+              Mahasiswa Program Studi S1 Informatika dengan fokus keahlian pada Full-Stack Web Development, Artificial Intelligence, dan Computer Vision. Terbiasa membangun sistem informasi berbasis web yang terstruktur menggunakan Laravel, PHP, Next.js, dan MySQL, serta mengembangkan model kecerdasan buatan (Deep Learning, NLP, Computer Vision, dan OCR) berbasis Python.
+              Memiliki pengalaman di lingkungan kerja maupun pengembangan mandiri dalam merancang arsitektur aplikasi, mengelola basis data, hingga menerapkan otomatisasi berbasis data. Berkomitmen menciptakan solusi perangkat lunak yang efisien, mudah digunakan, dan berdampak nyata.
             </p>
 
             <p>
