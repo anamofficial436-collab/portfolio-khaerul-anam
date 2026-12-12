@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khaerul Anam — Fun Quote Zine</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #060d1a;
+      --bg-card: rgba(15, 23, 42, 0.86);
+      --border-soft: rgba(148, 163, 184, 0.22);
+      --text-main: #f1f5f9;
+      --text-muted: #9fb0c7;
+      --emerald: #34d399;
+      --emerald-soft: #a7f3d0;
+      --cyan: #67e8f9;
+      --amber: #fcd34d;
+      --rose: #fda4af;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(52, 211, 153, 0.14), transparent 36%),
+        radial-gradient(circle at 84% 22%, rgba(103, 232, 249, 0.11), transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      overflow: hidden;
+    }
+
+    .sheet {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 13mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6mm;
+      overflow: hidden;
+    }
+
+    /* DEKORASI TITIK & STIKER SVG */
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .sticker-svg {
+      position: absolute;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    .sticker-top-left {
+      top: 7mm;
+      left: 8mm;
+      width: 15mm;
+      height: 15mm;
+      transform: rotate(-12deg);
+    }
+
+    .sticker-top-right {
+      top: 8mm;
+      right: 9mm;
+      width: 14mm;
+      height: 14mm;
+      transform: rotate(14deg);
+    }
+
+    .sticker-bottom-left {
+      bottom: 13mm;
+      left: 7mm;
+      width: 14mm;
+      height: 14mm;
+      transform: rotate(-8deg);
+    }
+
+    .sticker-bottom-right {
+      bottom: 13mm;
+      right: 8mm;
+      width: 15mm;
+      height: 15mm;
+      transform: rotate(10deg);
+    }
+
+    /* HEADER */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      background: rgba(10, 18, 34, 0.78);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald-soft);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .top-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* HERO QUOTE STIKER UTAMA */
+    .hero-sticker {
+      position: relative;
+      z-index: 2;
+      padding: 18px 20px;
+      border: 2px solid rgba(167, 243, 208, 0.45);
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        rgba(16, 185, 129, 0.14),
+        rgba(15, 23, 42, 0.92) 48%,
+        rgba(103, 232, 249, 0.08)
+      );
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.35),
+        0 0 0 4px rgba(52, 211, 153, 0.08);
+      transform: rotate(-0.8deg);
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 78px;
+      height: 16px;
+      border-radius: 4px;
+      background: rgba(110, 231, 183, 0.35);
+      border: 1px dashed rgba(167, 243, 208, 0.6);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-soft);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-quote {
+      font-size: 25px;
+      line-height: 1.28;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hero-quote span {
+      color: var(--emerald);
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* GRID STIKER QUOTE VIRAL */
+    .sticker-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quote-sticker {
+      position: relative;
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .quote-sticker.s1 {
+      transform: rotate(-1.5deg);
+      border-color: rgba(52, 211, 153, 0.38);
+    }
+
+    .quote-sticker.s2 {
+      transform: rotate(1.4deg);
+      border-color: rgba(103, 232, 249, 0.36);
+    }
+
+    .quote-sticker.s3 {
+      transform: rotate(1.2deg);
+      border-color: rgba(252, 211, 77, 0.38);
+    }
+
+    .quote-sticker.s4 {
+      transform: rotate(-1.2deg);
+      border-color: rgba(253, 164, 175, 0.36);
+    }
+
+    .quote-sticker.s5 {
+      transform: rotate(-0.9deg);
+      border-color: rgba(167, 243, 208, 0.35);
+    }
+
+    .quote-sticker.s6 {
+      transform: rotate(1.1deg);
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+
+    .tag-pill {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .s1 .tag-pill { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+    .s2 .tag-pill { background: rgba(103, 232, 249, 0.14); color: #67e8f9; }
+    .s3 .tag-pill { background: rgba(252, 211, 77, 0.14); color: #fcd34d; }
+    .s4 .tag-pill { background: rgba(253, 164, 175, 0.14); color: #fda4af; }
+    .s5 .tag-pill { background: rgba(167, 243, 208, 0.14); color: #a7f3d0; }
+    .s6 .tag-pill { background: rgba(125, 211, 252, 0.14); color: #7dd3fc; }
+
+    .quote-text {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+
+    .quote-foot {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER RINGAN */
+    .bottom-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(10, 18, 34, 0.8);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .bottom-bar strong {
+      color: var(--emerald-soft);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="dot-grid" aria-hidden="true"></div>
+
+    <!-- STIKER DEKORASI POJOK -->
+    <svg class="sticker-svg sticker-top-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" fill="#0f2922" stroke="#34d399" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <path d="M32 15L35.8 26.2L47 30L35.8 33.8L32 45L28.2 33.8L17 30L28.2 26.2L32 15Z" fill="#6ee7b7"/>
+    </svg>
+
+    <svg class="sticker-svg sticker-top-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="8" y="14" width="48" height="36" rx="14" fill="#102338" stroke="#67e8f9" stroke-width="2.5"/>
+      <circle cx="24" cy="32" r="3.5" fill="#67e8f9"/>
+      <circle cx="40" cy="32" r="3.5" fill="#67e8f9"/>
+      <path d="M26 40C28.5 42.5 35.5 42.5 38 40" stroke="#a7f3d0" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="sticker-svg sticker-bottom-left" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="10" y="10" width="44" height="44" rx="15" fill="#292110" stroke="#fcd34d" stroke-width="2.5"/>
+      <path d="M22 25H40V35C40 40.5 35.5 45 30 45C24.5 45 22 40.5 22 35V25Z" fill="#fcd34d" fill-opacity="0.25" stroke="#fcd34d" stroke-width="2.2"/>
+      <path d="M40 28H44C46.2 28 48 29.8 48 32C48 34.2 46.2 36 44 36H40" stroke="#fcd34d" stroke-width="2.2"/>
+    </svg>
+
+    <svg class="sticker-svg sticker-bottom-right" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="9" y="9" width="46" height="46" rx="16" fill="#29141d" stroke="#fda4af" stroke-width="2.5"/>
+      <path d="M32 45C32 45 19 36.2 19 26.8C19 22.6 22.3 19.5 26.3 19.5C29.1 19.5 31.1 21 32 22.9C32.9 21 34.9 19.5 37.7 19.5C41.7 19.5 45 22.6 45 26.8C45 36.2 32 45 32 45Z" fill="#fda4af" fill-opacity="0.3" stroke="#fda4af" stroke-width="2.2"/>
+    </svg>
+
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <span class="brand-dot"></span>
+        <span>KHAERUL ANAM · FUN QUOTE EDITION</span>
+      </div>
+      <span class="top-note">1-Page Sticker Zine</span>
+    </header>
+
+    <!-- QUOTE UTAMA -->
+    <section class="hero-sticker">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <span class="hero-badge">✦ Main Sticker Quote</span>
+      <h1 class="hero-quote">
+        “Jika hidup sekadar hidup, <span>hewan pun hidup.</span>”
+      </h1>
+      <p class="hero-sub">
+        Bukan CV formal—cuma pengingat receh tapi ngena biar hari-hari tetap ada arahnya, ada ceritanya, dan tidak sekadar lewat begitu saja.
+      </p>
+    </section>
+
+    <!-- KARTU STIKER QUOTE VIRAL -->
+    <section class="sticker-grid" aria-label="Koleksi stiker quote viral">
+      <article class="quote-sticker s1">
+        <span class="tag-pill">#01 · REZEKI &amp; USAHA</span>
+        <p class="quote-text">
+          “Kerja keraslah sampai rekening tidak perlu bilang ‘istighfar’ tiap akhir bulan.”
+        </p>
+        <span class="quote-foot">Stiker pengingat ngopi dan lanjut gerak.</span>
+      </article>
+
+      <article class="quote-sticker s2">
+        <span class="tag-pill">#02 · JAM 01.00 WIB</span>
+        <p class="quote-text">
+          “Ide muncul jam satu malam, besok paginya lupa alurnya sendiri.”
+        </p>
+        <span class="quote-foot">Relatable buat yang hobi ngoding &amp; nyatet ide.</span>
+      </article>
+
+      <article class="quote-sticker s3">
+        <span class="tag-pill">#03 · JALAN TERUS</span>
+        <p class="quote-text">
+          “Hidup jangan cuma jalan di tempat, nanti sandalnya ikut protes.”
+        </p>
+        <span class="quote-foot">Walau pelan, yang penting melangkah.</span>
+      </article>
+
+      <article class="quote-sticker s4">
+        <span class="tag-pill">#04 · REALITA HIDUP</span>
+        <p class="quote-text">
+          “Yang bikin capek kadang bukan tugasnya, tapi overthinking sebelum mulai.”
+        </p>
+        <span class="quote-foot">Mulai saja dulu, beresin pelan-pelan.</span>
+      </article>
+
+      <article class="quote-sticker s5">
+        <span class="tag-pill">#05 · PACE SENDIRI</span>
+        <p class="quote-text">
+          “Pelan-pelan saja, tidak perlu balapan sama timeline orang lain.”
+        </p>
+        <span class="quote-foot">Tiap orang punya jam tayang masing-masing.</span>
+      </article>
+
+      <article class="quote-sticker s6">
+        <span class="tag-pill">#06 · PENUTUP LUCU</span>
+        <p class="quote-text">
+          “Sudah baca sampai sini? Berarti waktunya istirahat bentar lalu lanjut lagi.”
+        </p>
+        <span class="quote-foot">Terima kasih sudah mampir, bro/sis!</span>
+      </article>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bottom-bar">
+      <span>Profil &amp; proyek serius? Ada di halaman <strong>Portofolio Khaerul Anam</strong>.</span>
+      <span><strong>/cv-khaerul.pdf</strong></span>
+    </footer>
+  </div>
+</body>
+</html>
